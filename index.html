@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" href="/favicon.ico" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="MineShop — учебный интернет-магазин блоков и предметов Minecraft"
+    />
+    <title>MineShop — магазин блоков Minecraft</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Press+Start+2P&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+
+    <!-- Изящная деградация: контент без JavaScript -->
+    <noscript>
+      <style>
+        body {
+          margin: 0;
+          font-family: system-ui, sans-serif;
+          background: #1c1917;
+          color: #f5f5f4;
+        }
+        .noscript {
+          max-width: 1100px;
+          margin: 0 auto;
+          padding: 24px 16px 48px;
+        }
+        .noscript h1 {
+          color: #34d399;
+        }
+        .noscript__grid {
+          display: grid;
+          grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+          gap: 16px;
+        }
+        .noscript__card {
+          background: #292524;
+          border: 1px solid #44403c;
+          padding: 16px;
+          border-radius: 12px;
+        }
+        .noscript__warn {
+          margin-top: 24px;
+          padding: 16px;
+          background: #7f1d1d;
+          border-radius: 12px;
+        }
+      </style>
+      <div class="noscript">
+        <h1>MineShop</h1>
+        <p>Интернет-магазин блоков и предметов Minecraft.</p>
+        <div class="noscript__grid">
+          <article class="noscript__card">
+            <h2>Алмазный блок</h2>
+            <p>1299 ₽</p>
+          </article>
+          <article class="noscript__card">
+            <h2>Изумрудная руда</h2>
+            <p>890 ₽</p>
+          </article>
+          <article class="noscript__card">
+            <h2>Незеритовый слиток</h2>
+            <p>2490 ₽</p>
+          </article>
+          <article class="noscript__card">
+            <h2>Обсидиан</h2>
+            <p>450 ₽</p>
+          </article>
+          <article class="noscript__card">
+            <h2>Золотое яблоко</h2>
+            <p>320 ₽</p>
+          </article>
+          <article class="noscript__card">
+            <h2>Эндер-жемчуг</h2>
+            <p>210 ₽</p>
+          </article>
+        </div>
+        <p class="noscript__warn">Включите JavaScript для полноценной работы сайта</p>
+      </div>
+    </noscript>
+  </body>
+</html>

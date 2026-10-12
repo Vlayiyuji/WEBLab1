@@ -1,0 +1,35 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Глобальные стили MineShop: тёмная «каменная» тема */
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-stone-950 text-stone-100 font-sans antialiased;
+    min-height: 100%;
+  }
+
+  #root {
+    min-height: 100vh;
+  }
+
+  button:active,
+  a:active {
+    transform: scale(0.97);
+  }
+}
+
+/* Карусель товара: точки пагинации Swiper */
+.product-gallery .swiper-pagination-bullet {
+  background: #a8a29e;
+  opacity: 0.6;
+}
+
+.product-gallery .swiper-pagination-bullet-active {
+  background: #34d399;
+  opacity: 1;
+}
