@@ -28,8 +28,7 @@ export function Cart() {
         </button>
         <h1 className="text-2xl font-bold">Корзина пуста</h1>
         <p className="mt-3 text-stone-400">
-          Самое время добыть алмазы. Загляните в каталог — там руда, броня и
-          элитры.
+          Самое время cделать покупки, загляните в каталог!
         </p>
         <Link
           to="/catalog"

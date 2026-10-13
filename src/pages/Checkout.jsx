@@ -26,7 +26,7 @@ export function Checkout() {
       <section className="checkout-success mx-auto max-w-lg px-4 py-16 text-center">
         <h1 className="text-2xl font-bold text-emerald-400">Заказ принят!</h1>
         <p className="mt-3 text-stone-300">
-          Мы уже грузим сундуки. Номер заказа придёт на {form.email}.
+          Номер заказа придёт на {form.email}.
         </p>
         <Link
           to="/catalog"

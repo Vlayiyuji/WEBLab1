@@ -18,14 +18,13 @@ export function Home() {
         />
         <div className="home-banner__content relative z-10 mx-auto flex min-h-[52vh] max-w-7xl flex-col justify-center px-4 py-16">
           <p className="mb-3 text-sm uppercase tracking-[0.2em] text-emerald-400">
-            Спавн открыт 24/7
+            Мы открыты 24/7
           </p>
           <h1 className="max-w-2xl font-pixel text-xl leading-relaxed text-white sm:text-3xl">
             MineShop
           </h1>
           <p className="mt-4 max-w-xl text-stone-300">
-            Блоки, руда, броня и редкости Minecraft — без грифа и с доставкой
-            эндер-сундуком.
+            Блоки, руда, броня и редкости Minecraft.
           </p>
           <Link
             to="/catalog"
