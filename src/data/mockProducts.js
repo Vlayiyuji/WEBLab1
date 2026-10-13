@@ -51,7 +51,7 @@ export const CATEGORIES = [
   'Редкости',
 ];
 
-export const mockProducts = [
+const BASE_PRODUCTS = [
   {
     id: 'diamond-block',
     title: 'Алмазный блок',
@@ -318,6 +318,24 @@ export const mockProducts = [
   },
 ];
 
+/** Оригиналы + 4 копии каждого (отличаются только id) → каталог в 5 раз больше. */
+export const mockProducts = BASE_PRODUCTS.flatMap((product) => [
+  product,
+  ...[2, 3, 4, 5].map((n) => ({ ...product, id: `${product.id}-v${n}` })),
+]);
+
 export function getProductById(id) {
   return mockProducts.find((item) => item.id === id);
+}
+
+/** Есть ли хотя бы одна карточка под поисковый запрос. */
+export function hasProductMatches(raw) {
+  const q = raw.trim().toLowerCase();
+  if (q.length < 2) return false;
+  return mockProducts.some(
+    (item) =>
+      item.title.toLowerCase().includes(q) ||
+      item.description.toLowerCase().includes(q) ||
+      item.category.toLowerCase().includes(q),
+  );
 }

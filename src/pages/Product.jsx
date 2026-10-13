@@ -1,18 +1,18 @@
 import { Link, useNavigate, useParams } from 'react-router-dom';
-import { Swiper, SwiperSlide } from 'swiper/react';
-import { Navigation, Pagination } from 'swiper/modules';
-import { ArrowLeft, ShoppingCart, Star } from 'lucide-react';
+import { ArrowLeft, ShoppingCart, Star, Trash2 } from 'lucide-react';
 import { getProductById } from '../data/mockProducts';
 import { useCartStore } from '../store/cartStore';
-import 'swiper/css';
-import 'swiper/css/navigation';
-import 'swiper/css/pagination';
+import { ProductCarousel } from '../components/ProductCarousel';
 
 export function Product() {
   const { id } = useParams();
   const navigate = useNavigate();
   const product = getProductById(id);
   const addItem = useCartStore((s) => s.addItem);
+  const removeItem = useCartStore((s) => s.removeItem);
+  const inCart = useCartStore((s) =>
+    s.items.some((item) => item.id === product?.id),
+  );
 
   if (!product) {
     return (
@@ -32,7 +32,10 @@ export function Product() {
           Главная
         </Link>
         <span> &gt; </span>
-        <Link className="hover:text-emerald-300" to="/catalog">
+        <Link
+          className="hover:text-emerald-300"
+          to={`/catalog?category=${encodeURIComponent(product.category)}`}
+        >
           {product.category}
         </Link>
         <span> &gt; </span>
@@ -42,30 +45,22 @@ export function Product() {
       <button
         type="button"
         className="product-page__back mb-6 inline-flex items-center gap-2 rounded-lg border border-stone-700 px-3 py-2 text-sm hover:border-emerald-400 hover:text-emerald-300 active:scale-95"
-        onClick={() => navigate(-1)}
+        onClick={() => {
+          // Если есть история — идём назад, иначе — в каталог
+          if (window.history.length > 1) {
+            navigate(-1);
+          } else {
+            navigate('/catalog');
+          }
+        }}
       >
         <ArrowLeft className="h-4 w-4" />
         Назад
       </button>
 
       <div className="grid gap-8 lg:grid-cols-2">
-        <div className="product-gallery overflow-hidden rounded-2xl border border-stone-800 bg-stone-900">
-          <Swiper
-            modules={[Navigation, Pagination]}
-            navigation
-            pagination={{ clickable: true }}
-            className="h-[360px]"
-          >
-            {product.images.map((src, i) => (
-              <SwiperSlide key={src}>
-                <img
-                  src={src}
-                  alt={`${product.title}, вид ${i + 1}`}
-                  className="h-full w-full object-contain"
-                />
-              </SwiperSlide>
-            ))}
-          </Swiper>
+        <div className="overflow-hidden rounded-2xl border border-stone-800 bg-stone-900">
+          <ProductCarousel images={product.images} title={product.title} />
         </div>
 
         <div>
@@ -79,14 +74,26 @@ export function Product() {
           </p>
           <p className="mt-4 text-stone-300">{product.description}</p>
           <p className="mt-6 text-3xl font-bold text-amber-300">{product.price} ₽</p>
-          <button
-            type="button"
-            className="mt-6 inline-flex items-center gap-2 rounded-xl bg-emerald-500 px-5 py-3 font-semibold text-stone-950 transition hover:scale-105 hover:bg-emerald-400 active:scale-95"
-            onClick={() => addItem(product)}
-          >
-            <ShoppingCart className="h-5 w-5" />
-            Добавить в корзину
-          </button>
+          <div className="mt-6 flex flex-wrap gap-3">
+            <button
+              type="button"
+              className="inline-flex items-center gap-2 rounded-xl bg-emerald-500 px-5 py-3 font-semibold text-stone-950 transition hover:scale-105 hover:bg-emerald-400 active:scale-95"
+              onClick={() => addItem(product)}
+            >
+              <ShoppingCart className="h-5 w-5" />
+              Добавить в корзину
+            </button>
+            {inCart && (
+              <button
+                type="button"
+                className="inline-flex items-center gap-2 rounded-xl border border-red-800 px-5 py-3 font-semibold text-red-300 transition hover:scale-105 hover:bg-red-950 active:scale-95"
+                onClick={() => removeItem(product.id)}
+              >
+                <Trash2 className="h-5 w-5" />
+                Удалить из корзины
+              </button>
+            )}
+          </div>
         </div>
       </div>
     </article>

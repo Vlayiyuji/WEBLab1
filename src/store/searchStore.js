@@ -1,5 +1,6 @@
 import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
+import { hasProductMatches } from '../data/mockProducts';
 
 const STOP_WORDS = new Set(['и', 'в', 'на', 'the', 'a']);
 const MAX_HISTORY = 10;
@@ -23,7 +24,8 @@ export const useSearchStore = create(
       setQuery: (query) => set({ query }),
 
       addToHistory: (raw) => {
-        if (!canSaveQuery(raw)) return;
+        // Не пишем в историю короткие/стоп-слова и запросы без найденных карточек
+        if (!canSaveQuery(raw) || !hasProductMatches(raw)) return;
         const normalized = raw.trim();
         const next = [
           normalized,

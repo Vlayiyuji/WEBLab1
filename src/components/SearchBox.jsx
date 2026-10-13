@@ -23,12 +23,16 @@ export function SearchBox() {
   const suggestions = useMemo(() => {
     const q = debounced.trim().toLowerCase();
     if (q.length < 2) return [];
+    const seen = new Set();
     return mockProducts
-      .filter(
-        (item) =>
+      .filter((item) => {
+        const match =
           item.title.toLowerCase().includes(q) ||
-          item.category.toLowerCase().includes(q),
-      )
+          item.category.toLowerCase().includes(q);
+        if (!match || seen.has(item.title)) return false;
+        seen.add(item.title);
+        return true;
+      })
       .slice(0, 6);
   }, [debounced]);
 
@@ -85,7 +89,11 @@ export function SearchBox() {
                       addToHistory(item.title);
                       setQuery(item.title);
                       setOpen(false);
-                      navigate(`/product/${item.id}`);
+                      window.open(
+                        `/product/${item.id}`,
+                        '_blank',
+                        'noopener,noreferrer',
+                      );
                     }}
                   >
                     {item.title}

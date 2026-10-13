@@ -26,8 +26,10 @@ export function Catalog() {
   const storeQuery = useSearchStore((s) => s.query);
   const query = qParam || storeQuery;
 
+  const categoryParam = params.get('category') || '';
   const categories = useFilterStore((s) => s.categories);
   const toggleCategory = useFilterStore((s) => s.toggleCategory);
+  const setCategories = useFilterStore((s) => s.setCategories);
   const sort = useFilterStore((s) => s.sort);
   const setSort = useFilterStore((s) => s.setSort);
   const columns = useFilterStore((s) => s.columns);
@@ -52,6 +54,11 @@ export function Catalog() {
     );
   }, [categories, query, sort]);
 
+  // Хлебные крошки: /catalog?category=Блоки — только эта категория
+  useEffect(() => {
+    if (categoryParam) setCategories([categoryParam]);
+  }, [categoryParam, setCategories]);
+
   useEffect(() => {
     setVisible(PAGE_X);
   }, [categories, query, sort]);
@@ -72,9 +79,8 @@ export function Catalog() {
     <div className="catalog mx-auto max-w-7xl px-4 py-8">
       <h1 className="mb-6 text-2xl font-bold">Каталог MineShop</h1>
 
-      <div
-        className="catalog-filters sticky top-[61px] z-30 mb-6 flex flex-col gap-3 rounded-2xl border border-stone-800 bg-stone-950/95 p-4 backdrop-blur"
-      >
+      {/* Сортировка и фильтры в потоке страницы (не sticky) — уезжают при скролле */}
+      <div className="catalog-filters mb-6 flex flex-col gap-3 rounded-2xl border border-stone-800 bg-stone-900 p-4">
         <div className="flex flex-wrap items-center gap-3">
           <label className="text-sm text-stone-400">
             Сортировка
@@ -91,7 +97,7 @@ export function Catalog() {
           </label>
           <button
             type="button"
-            className="inline-flex items-center gap-2 rounded-lg border border-stone-700 px-3 py-1 text-sm hover:border-emerald-400 hover:text-emerald-300 active:scale-95"
+            className="hidden items-center gap-2 rounded-lg border border-stone-700 px-3 py-1 text-sm hover:border-emerald-400 hover:text-emerald-300 active:scale-95 lg:inline-flex"
             onClick={toggleColumns}
           >
             <LayoutGrid className="h-4 w-4" />

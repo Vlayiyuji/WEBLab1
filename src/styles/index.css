@@ -33,3 +33,12 @@
   background: #34d399;
   opacity: 1;
 }
+
+.product-gallery--card .swiper-pagination {
+  bottom: 6px;
+  z-index: 2;
+}
+
+.product-gallery--card .swiper-pagination-bullet {
+  pointer-events: auto;
+}

@@ -2,8 +2,7 @@ import { Outlet, ScrollRestoration } from 'react-router-dom';
 import { Header } from './Header';
 import { Footer } from './Footer';
 import { BottomNav } from './BottomNav';
-import { ScrollToTop } from './ScrollToTop';
-import { ChatBot } from './ChatBot';
+import { FloatingActions } from './FloatingActions';
 
 export function Layout() {
   return (
@@ -14,8 +13,7 @@ export function Layout() {
       </main>
       <Footer />
       <BottomNav />
-      <ScrollToTop />
-      <ChatBot />
+      <FloatingActions />
       <ScrollRestoration />
     </div>
   );

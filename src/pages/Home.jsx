@@ -5,7 +5,8 @@ import { useScrollPosition } from '../hooks/useScrollPosition';
 
 export function Home() {
   const y = useScrollPosition();
-  const featured = mockProducts.slice(0, 8);
+  // Берём оригиналы без копий (id без суффикса -vN)
+  const featured = mockProducts.filter((item) => !item.id.includes('-v')).slice(0, 8);
 
   return (
     <div className="home">

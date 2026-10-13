@@ -8,6 +8,8 @@ export const useFilterStore = create((set) => ({
   sort: 'popularity',
   columns: 4,
 
+  setCategories: (categories) => set({ categories }),
+
   toggleCategory: (name) =>
     set((state) => ({
       categories: state.categories.includes(name)
