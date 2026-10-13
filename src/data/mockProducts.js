@@ -1,45 +1,11 @@
 /**
  * Моковые товары MineShop.
- * Картинки — SVG-кубы (изометрия / фасад / деталь), чтобы карусель работала офлайн.
+ * Картинки — фото из public/images (по три ракурса на товар).
  */
 
-/** Собирает data-URI с изометрическим «блоком» Minecraft-стиля. */
-function cubeSvg(top, left, right) {
-  const svg = `
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
-      <rect width="120" height="120" fill="#0c0a09"/>
-      <polygon points="60,18 108,46 60,74 12,46" fill="${top}"/>
-      <polygon points="12,46 60,74 60,110 12,82" fill="${left}"/>
-      <polygon points="60,74 108,46 108,82 60,110" fill="${right}"/>
-      <polygon points="60,18 108,46 60,74 12,46" fill="#ffffff" opacity="0.08"/>
-    </svg>`;
-  return `data:image/svg+xml;charset=UTF-8,${encodeURIComponent(svg)}`;
-}
-
-function faceSvg(fill, accent) {
-  const svg = `
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
-      <rect width="120" height="120" fill="#0c0a09"/>
-      <rect x="22" y="22" width="76" height="76" fill="${fill}"/>
-      <rect x="22" y="22" width="76" height="16" fill="${accent}" opacity="0.35"/>
-      <rect x="22" y="54" width="76" height="8" fill="#000000" opacity="0.18"/>
-      <rect x="54" y="22" width="8" height="76" fill="#000000" opacity="0.12"/>
-    </svg>`;
-  return `data:image/svg+xml;charset=UTF-8,${encodeURIComponent(svg)}`;
-}
-
-function detailSvg(fill) {
-  const svg = `
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
-      <rect width="120" height="120" fill="#0c0a09"/>
-      <circle cx="60" cy="60" r="34" fill="${fill}"/>
-      <circle cx="48" cy="48" r="10" fill="#ffffff" opacity="0.25"/>
-    </svg>`;
-  return `data:image/svg+xml;charset=UTF-8,${encodeURIComponent(svg)}`;
-}
-
-function images(top, left, right) {
-  return [cubeSvg(top, left, right), faceSvg(top, left), detailSvg(right)];
+/** Три кадра карусели: /images/{имя}_1.png … _3.png */
+function photos(baseName) {
+  return [1, 2, 3].map((n) => `/images/${encodeURI(`${baseName}_${n}.png`)}`);
 }
 
 export const CATEGORIES = [
@@ -61,7 +27,7 @@ const BASE_PRODUCTS = [
     popularity: 980,
     description:
       'Девять алмазов, сжатых в один сверкающий куб. Идеален для хранилища и статуса базы.',
-    images: images('#67e8f9', '#22d3ee', '#0891b2'),
+    images: photos('Lapis_block'),
   },
   {
     id: 'emerald-ore',
@@ -72,7 +38,7 @@ const BASE_PRODUCTS = [
     popularity: 720,
     description:
       'Редкая жила из горных биомов. После переплавки даёт изумруды для торговли с жителями.',
-    images: images('#34d399', '#059669', '#064e3b'),
+    images: photos('emerald_ore'),
   },
   {
     id: 'netherite-ingot',
@@ -83,7 +49,7 @@ const BASE_PRODUCTS = [
     popularity: 860,
     description:
       'Сплав древних обломков и золота. Не горит в лаве и усиливает алмазную экипировку.',
-    images: images('#44403c', '#1c1917', '#78716c'),
+    images: photos('nezerite'),
   },
   {
     id: 'obsidian',
@@ -94,7 +60,7 @@ const BASE_PRODUCTS = [
     popularity: 910,
     description:
       'Взрывоустойчивый блок для порталов в Незер и защиты хранилища от криперов.',
-    images: images('#312e81', '#1e1b4b', '#0f172a'),
+    images: photos('obsidian'),
   },
   {
     id: 'golden-apple',
@@ -105,7 +71,7 @@ const BASE_PRODUCTS = [
     popularity: 1200,
     description:
       'Восстанавливает здоровье и даёт регенерацию. Классика PvP и опасных вылазок.',
-    images: images('#fbbf24', '#d97706', '#f59e0b'),
+    images: photos('golden_apple'),
   },
   {
     id: 'ender-pearl',
@@ -116,7 +82,7 @@ const BASE_PRODUCTS = [
     popularity: 1100,
     description:
       'Бросок телепортирует на место приземления. Берегите ноги — падение никто не отменял.',
-    images: images('#6ee7b7', '#115e59', '#134e4a'),
+    images: photos('ender_ore'),
   },
   {
     id: 'diamond-sword',
@@ -127,7 +93,7 @@ const BASE_PRODUCTS = [
     popularity: 1340,
     description:
       'Высокий урон и прочность. Зачаруйте остротой и добычей — и мобы не устоят.',
-    images: images('#38bdf8', '#0369a1', '#e2e8f0'),
+    images: photos('diamond_sword'),
   },
   {
     id: 'netherite-chestplate',
@@ -138,7 +104,7 @@ const BASE_PRODUCTS = [
     popularity: 640,
     description:
       'Максимальная защита без страха лавы. Тяжёлый, надёжный, почти легендарный.',
-    images: images('#57534e', '#292524', '#a8a29e'),
+    images: photos('Netherite chestplate'),
   },
   {
     id: 'redstone-block',
@@ -149,7 +115,7 @@ const BASE_PRODUCTS = [
     popularity: 800,
     description:
       'Источник постоянного сигнала. Основа механизмов, дверей и ферм.',
-    images: images('#ef4444', '#991b1b', '#7f1d1d'),
+    images: photos('redstone_block'),
   },
   {
     id: 'iron-ore',
@@ -160,7 +126,7 @@ const BASE_PRODUCTS = [
     popularity: 1500,
     description:
       'Базовый ресурс крафта: кирки, вёдра, рельсы и вагонетки начинаются здесь.',
-    images: images('#d6d3d1', '#78716c', '#44403c'),
+    images: photos('iron_ore'),
   },
   {
     id: 'gold-ore',
@@ -171,7 +137,7 @@ const BASE_PRODUCTS = [
     popularity: 990,
     description:
       'Нужна для часов, золотых яблок и торговли с пиглинами в Незере.',
-    images: images('#facc15', '#ca8a04', '#854d0e'),
+    images: photos('gold_ore'),
   },
   {
     id: 'bow',
@@ -182,7 +148,7 @@ const BASE_PRODUCTS = [
     popularity: 870,
     description:
       'Дальний бой с силой и бесконечностью. Скелеты будут завидовать.',
-    images: images('#a16222', '#44403c', '#d6d3d1'),
+    images: photos('enchnted_bow'),
   },
   {
     id: 'iron-helmet',
@@ -193,7 +159,7 @@ const BASE_PRODUCTS = [
     popularity: 700,
     description:
       'Стартовая защита головы. Подойдёт для шахт и первых ночей в мире.',
-    images: images('#a8a29e', '#57534e', '#e7e5e4'),
+    images: photos('turtle_helmet'),
   },
   {
     id: 'steak',
@@ -204,7 +170,7 @@ const BASE_PRODUCTS = [
     popularity: 1600,
     description:
       'Сытность и насыщение в одном стейке. Берите стопку в долгий поход.',
-    images: images('#b45309', '#7c2d12', '#fecaca'),
+    images: photos('fried_beef'),
   },
   {
     id: 'ender-chest',
@@ -215,7 +181,7 @@ const BASE_PRODUCTS = [
     popularity: 540,
     description:
       'Общее карманное хранилище между измерениями. Обсидиан плюс око Эндера.',
-    images: images('#1e1b4b', '#0f172a', '#34d399'),
+    images: photos('enderchest'),
   },
   {
     id: 'glowstone',
@@ -226,7 +192,7 @@ const BASE_PRODUCTS = [
     popularity: 610,
     description:
       'Яркий блок из Незера. Освещает базу без факелов и выглядит празднично.',
-    images: images('#fde68a', '#f59e0b', '#eab308'),
+    images: photos('lightstone'),
   },
   {
     id: 'trident',
@@ -237,7 +203,7 @@ const BASE_PRODUCTS = [
     popularity: 420,
     description:
       'Добывается у утопленников. С верностью и каналом — король океана.',
-    images: images('#67e8f9', '#164e63', '#94a3b8'),
+    images: photos('trident'),
   },
   {
     id: 'elytra',
@@ -248,7 +214,7 @@ const BASE_PRODUCTS = [
     popularity: 1500,
     description:
       'Крылья из энд-сити. Фейерверк — и вы парите над миром как дракон.',
-    images: images('#64748b', '#1e293b', '#cbd5e1'),
+    images: photos('Elytra'),
   },
   {
     id: 'diamond-pickaxe',
@@ -259,7 +225,7 @@ const BASE_PRODUCTS = [
     popularity: 1250,
     description:
       'Копает обсидиан и древние обломки. Эффективность V экономит часы шахты.',
-    images: images('#22d3ee', '#0e7490', '#e0f2fe'),
+    images: photos('diamond_pickaxe'),
   },
   {
     id: 'turtle-helmet',
@@ -270,7 +236,7 @@ const BASE_PRODUCTS = [
     popularity: 310,
     description:
       'Даёт водное дыхание. Незаменим для океанских монументов.',
-    images: images('#65a30d', '#3f6212', '#a3e635'),
+    images: photos('turtle_helmet'),
   },
   {
     id: 'chorus-fruit',
@@ -281,7 +247,7 @@ const BASE_PRODUCTS = [
     popularity: 400,
     description:
       'Фрукт Энда: сытность плюс случайная телепортация. Не ешьте в пропасти.',
-    images: images('#d8b4fe', '#6b21a8', '#581c87'),
+    images: photos('golden_apple'),
   },
   {
     id: 'beacon',
@@ -292,7 +258,7 @@ const BASE_PRODUCTS = [
     popularity: 380,
     description:
       'Пирамида из минералов и луч в небо. Ускорение, сила и спешка на всю базу.',
-    images: images('#e0f2fe', '#38bdf8', '#fbbf24'),
+    images: photos('beacon'),
   },
   {
     id: 'oak-log',
@@ -303,7 +269,7 @@ const BASE_PRODUCTS = [
     popularity: 1800,
     description:
       'Стартовый стройматериал. Верстак, палки, дома и лодки — всё из дуба.',
-    images: images('#92400e', '#78350f', '#44502a'),
+    images: photos('oak_log'),
   },
   {
     id: 'lapis-block',
@@ -314,7 +280,7 @@ const BASE_PRODUCTS = [
     popularity: 520,
     description:
       'Декоративный синий куб и запас опыта для стола чар.',
-    images: images('#2563eb', '#1d4ed8', '#1e3a8a'),
+    images: photos('Lapis_block'),
   },
 ];
 

@@ -33,7 +33,7 @@ export function ProductCarousel({ images, title, compact = false }) {
               src={src}
               alt={`${title}, вид ${i + 1}`}
               loading="lazy"
-              className={`h-full w-full ${compact ? 'object-cover' : 'object-contain'}`}
+              className="h-full w-full object-contain p-3"
             />
           </SwiperSlide>
         ))}

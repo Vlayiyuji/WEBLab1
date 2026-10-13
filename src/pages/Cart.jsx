@@ -70,7 +70,7 @@ export function Cart() {
             <img
               src={item.image}
               alt={item.title}
-              className="h-20 w-20 rounded-xl object-cover"
+              className="h-20 w-20 rounded-xl bg-stone-950 object-contain p-1"
             />
             <div className="flex-1">
               <a
